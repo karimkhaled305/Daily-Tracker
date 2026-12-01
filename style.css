@@ -1,0 +1,282 @@
+
+:root {
+    --bg: #0d1117;
+    --card: #161d27;
+    --card2: #1d2734;
+    --text: #f0f4f8;
+    --muted: #8b98a9;
+    --accent: #7cdaa5;
+    --border: #293443;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    padding: 25px 16px;
+}
+
+.container {
+    max-width: 1050px;
+    margin: auto;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    gap: 15px;
+}
+
+h1 {
+    font-size: 24px;
+}
+
+h1 span {
+    color: var(--accent);
+}
+
+header p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+h2 {
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+input[type="date"] {
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin: 20px 0 25px;
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 20px;
+}
+
+.stats p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.stats h3 {
+    font-size: 28px;
+    color: var(--accent);
+}
+
+.main-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 20px;
+    align-items: start;
+}
+
+.right-column {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+#habitList {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.habit {
+    background: var(--card2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.habit:hover {
+    border-color: var(--accent);
+}
+
+.habit.completed {
+    border-color: #427e60;
+    background: #1b3029;
+}
+
+.habit-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.habit input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--accent);
+    cursor: pointer;
+}
+
+.habit-name {
+    font-size: 14px;
+}
+
+.habit.completed .habit-name {
+    color: var(--accent);
+}
+
+.points {
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.rating {
+    text-align: center;
+}
+
+.rating-circle {
+    width: 145px;
+    height: 145px;
+    border-radius: 50%;
+    border: 8px solid var(--border);
+    border-top-color: var(--accent);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin: 20px auto;
+}
+
+.rating-circle strong {
+    font-size: 35px;
+}
+
+.rating-circle span {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+#ratingMessage {
+    color: var(--accent);
+    font-size: 14px;
+}
+
+.progress-container {
+    background: var(--border);
+    height: 9px;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 15px 0;
+}
+
+#progressBar {
+    height: 100%;
+    width: 0%;
+    background: var(--accent);
+    border-radius: 20px;
+    transition: width 0.3s;
+}
+
+#maxPoints {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.tab {
+    padding: 9px 16px;
+    background: var(--card2);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.tab.active {
+    background: var(--accent);
+    color: #102019;
+    border-color: var(--accent);
+    font-weight: bold;
+}
+
+.history {
+    margin-top: 25px;
+}
+
+.history-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+}
+
+.history-row span:last-child {
+    color: var(--accent);
+}
+
+.history-row strong {
+    color: var(--accent);
+}
+
+.empty {
+    color: var(--muted);
+    text-align: center;
+    padding: 20px 5px;
+    font-size: 13px;
+}
+
+footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 35px;
+}
+
+@media (max-width: 700px) {
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .main-grid {
+        grid-template-columns: 1fr;
+    }
+
+    header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

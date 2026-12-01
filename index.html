@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Life Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <header>
+        <div>
+            <h1>MY LIFE <span>TRACKER.</span></h1>
+            <p>Build better days, one habit at a time.</p>
+        </div>
+        <input type="date" id="selectedDate">
+    </header>
+
+    <h2>Your Daily Overview</h2>
+
+    <div class="stats">
+        <div class="card">
+            <p>Total Points</p>
+            <h3 id="totalPoints">0 pts</h3>
+        </div>
+
+        <div class="card">
+            <p>Completed Habits</p>
+            <h3 id="completedCount">0 / 0</h3>
+        </div>
+
+        <div class="card">
+            <p>Daily Score</p>
+            <h3 id="dailyScore">0%</h3>
+        </div>
+    </div>
+
+    <div class="main-grid">
+
+        <div class="card">
+            <h2>Today's Activities</h2>
+            <div id="habitList"></div>
+        </div>
+
+        <div class="right-column">
+
+            <div class="card rating">
+                <h2>Daily Performance</h2>
+
+                <div class="rating-circle">
+                    <strong id="circleScore">0%</strong>
+                    <span>YOUR SCORE</span>
+                </div>
+
+                <p id="ratingMessage">Start your day!</p>
+
+                <div class="progress-container">
+                    <div id="progressBar"></div>
+                </div>
+
+                <p id="maxPoints">0 pts possible</p>
+            </div>
+
+            <div class="card">
+                <h2>Performance History</h2>
+
+                <div class="tabs">
+                    <button class="tab active" data-period="day">Day</button>
+                    <button class="tab" data-period="week">Week</button>
+                    <button class="tab" data-period="month">Month</button>
+                </div>
+
+                <div id="periodStats"></div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="card history">
+        <h2>Recent History</h2>
+        <div id="historyList"></div>
+    </div>
+
+    <footer>
+        Your progress is saved automatically on this device.
+    </footer>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
